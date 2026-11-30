@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep this explicitly requested long scrolling website at `/`, with anchor navigation for its sections.
+- Keep menu data and order validation in browser-safe modules; persist public requests only through a validated server function with server-only privileged insertion, because customer details must never be publicly readable.
+- Define visual styling in the global design system and use the shared Button for actions.
