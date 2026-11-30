@@ -31,5 +31,5 @@ use the editor.
 
 ## Application rules
 - Keep this explicitly requested long scrolling website at `/`, with anchor navigation for its sections.
-- Keep menu data and order validation in browser-safe modules; persist public requests only through a validated server function with server-only privileged insertion, because customer details must never be publicly readable.
+- Keep menu data and order validation in browser-safe modules; save order requests only in the visitor's localStorage, with no database, Supabase, server function or external backend submission, and clearly state that orders are not sent to the bakery.
 - Define visual styling in the global design system and use the shared Button for actions.
