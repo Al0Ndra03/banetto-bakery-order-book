@@ -14,11 +14,21 @@ export const products = [
 ] as const;
 
 export const requestTypes = ['Pedido para recoger', 'Encargo de hogazas', 'Evento / Catering'] as const;
+
+/** Hoy en formato YYYY-MM-DD, en la zona horaria del visitante. */
+export function todayISO(): string {
+  const now = new Date();
+  return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+
 export const orderSchema = z.object({
   full_name: z.string().trim().min(2, 'Escribe tu nombre completo.').max(100),
   phone: z.string().trim().regex(/^[+\d\s()-]{10,25}$/, 'Escribe un teléfono válido (10 a 25 caracteres).'),
   request_type: z.enum(requestTypes, { error: 'Selecciona un tipo de solicitud.' }),
   message: z.string().trim().min(3, 'Cuéntanos qué te gustaría pedir.').max(1000),
   collection_date: z.iso.date({ error: 'Selecciona una fecha válida.' }),
+}).refine((order) => order.collection_date >= todayISO(), {
+  path: ['collection_date'],
+  message: 'La fecha de recolección no puede ser anterior a hoy.',
 });
 export type OrderInput = z.infer<typeof orderSchema>;

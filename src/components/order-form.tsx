@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useServerFn } from '@tanstack/react-start';
 import { ArrowUpRight, Check, LoaderCircle, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { orderSchema, requestTypes, type OrderInput } from '@/lib/bakery';
+import { orderSchema, requestTypes, todayISO, type OrderInput } from '@/lib/bakery';
 import { submitOrder } from '@/lib/orders.functions';
 
 export function OrderForm({ selectedProduct }: { selectedProduct: string }) {
@@ -39,7 +39,7 @@ export function OrderForm({ selectedProduct }: { selectedProduct: string }) {
       <label>Nombre completo<input name="full_name" autoComplete="name" maxLength={100} placeholder="Tu nombre" aria-invalid={Boolean(errors['full_name'])} required />{errors['full_name'] && <span className="field-error">{errors['full_name']}</span>}</label>
       <label>Teléfono / WhatsApp<input name="phone" type="tel" autoComplete="tel" maxLength={25} placeholder="33 1234 5678" aria-invalid={Boolean(errors['phone'])} required />{errors['phone'] && <span className="field-error">{errors['phone']}</span>}</label>
       <label>Tipo de solicitud<select name="request_type" defaultValue="" required aria-invalid={Boolean(errors['request_type'])}><option value="" disabled>Selecciona una opción</option>{requestTypes.map(t => <option key={t}>{t}</option>)}</select>{errors['request_type'] && <span className="field-error">{errors['request_type']}</span>}</label>
-      <label>Fecha de recolección<input name="collection_date" type="date" required aria-invalid={Boolean(errors['collection_date'])} />{errors['collection_date'] && <span className="field-error">{errors['collection_date']}</span>}</label>
+      <label>Fecha de recolección<input name="collection_date" type="date" min={todayISO()} required aria-invalid={Boolean(errors['collection_date'])} />{errors['collection_date'] && <span className="field-error">{errors['collection_date']}</span>}</label>
     </div>
     <label>Producto o mensaje<textarea key={selectedProduct} name="message" defaultValue={selectedProduct ? `Me gustaría encargar: ${selectedProduct}` : ''} maxLength={1000} rows={4} placeholder="Cuéntanos qué se te antoja, la cantidad o los detalles de tu evento…" required aria-invalid={Boolean(errors['message'])} />{errors['message'] && <span className="field-error">{errors['message']}</span>}</label>
     {errors['form'] && <p className="field-error" role="alert">{errors['form']}</p>}

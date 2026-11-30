@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUpRight, Wheat, Coffee, Heart, Sunrise, MapPin, Clock, 
 import { Button } from '@/components/ui/button';
 import { OrderForm } from '@/components/order-form';
 import { products } from '@/lib/bakery';
-import hero from '@/assets/hero-banetto.jpg';
+import storefront from '@/assets/storefront-banetto.jpg.asset.json';
 import collection from '@/assets/bakery-collection.jpg';
 import coffee from '@/assets/coffee-banetto.jpg';
 import cuceiLogo from '@/assets/cucei-logo.png.asset.json';
@@ -40,7 +40,7 @@ function Index() {
     </div>{mobileOpen && <nav className="mobile-nav" aria-label="Navegación móvil">{links.map(([name,id]) => <a key={id} href={`#${id}`} onClick={() => setMobileOpen(false)}>{name}</a>)}</nav>}</header>
     <main>
       <section className="hero" id="inicio">
-        <img className="hero-photo" src={hero} alt="Hogaza artesanal de masa madre, cruasán de almendra y café recién preparado" width={1920} height={1024} fetchPriority="high" />
+        <img className="hero-photo" src={storefront.url} alt="Fachada de BANETTO: letrero de madera, ventanales de cristal y barra de nogal" width={1080} height={1323} fetchPriority="high" />
         <div className="container hero-inner"><div className="hero-content">
           <p className="eyebrow"><Wheat size={16} /> HECHO A MANO. HORNEADO CON ALMA.</p>
           <h1>Panadería Boutique<br />de <em>Masa Madre</em><br />en Guadalajara</h1>
